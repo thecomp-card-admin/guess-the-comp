@@ -1,0 +1,12 @@
+import fs from 'node:fs'; import assert from 'node:assert/strict';
+const G = await import('data:text/javascript;base64,' + fs.readFileSync(new URL('../app/game.js', import.meta.url)).toString('base64'));
+let n = 0; const t = (s, f) => { f(); n++; console.log('PASS ' + s); };
+const pool = JSON.parse(fs.readFileSync(new URL('../data/comps.json', import.meta.url), 'utf8')).comps;
+t('score: 100 within 2%, falls evenly, 0 at five times off either way', () => { assert.equal(G.score(42, 42), 100); assert.equal(G.score(42.5, 42), 100); assert.equal(G.score(38, 42), 94); assert.equal(G.score(210, 42), 0); assert.equal(G.score(8.4, 42), 0); assert.equal(G.score(0, 42), 0); assert.ok(Math.abs(G.score(84, 42) - G.score(21, 42)) <= 1); });
+t('off by: direction and percent', () => { assert.equal(G.offBy(38, 42), '10% too low'); assert.equal(G.offBy(84, 42), '100% too high'); assert.equal(G.offBy(42, 42), 'Spot on'); });
+t('slider reaches every shipped price closely enough for full marks or near it', () => { for (const c of pool) { let best = 0; for (let x = 0; x <= 1000; x++) best = Math.max(best, G.score(G.toPrice(x / 1000), c.median)); assert.ok(best >= 90, c.card + ' ' + c.median + ' best ' + best); } });
+t('deal: same seed same cards, spread of prices, no repeated player', () => { for (let s = 1; s < 400; s++) { const r = G.deal(pool, s), q = G.deal(pool, s); assert.deepEqual(r.map(c => c.id), q.map(c => c.id)); assert.equal(new Set(r.map(c => c.id)).size, 5); assert.equal(new Set(r.map(G.player)).size, 5); assert.ok(Math.max(...r.map(c => c.median)) >= 2.6, 'top card too small'); } });
+t('deal: cards without a real comp never appear; too few cards = no round', () => { const bad = pool.slice(0, 6).map((c, i) => ({ ...c, id: 'b' + i, source: i % 2 ? '' : c.source, n: i % 2 ? c.n : 0 })); assert.equal(G.deal(bad, 1), null); assert.ok(!G.deal(pool.concat(bad), 5).some(c => c.id[0] === 'b')); });
+t('export: unsourced card reads [NEED COMP] and blocks on-screen use', () => { const r = { id: 'r', kind: 'short', made: 1, cards: [G.card(pool[0]), { ...G.card(pool[1]), comp: null }] }; const o = G.roundOut(r); assert.equal(o.cards[1].price, '[NEED COMP]'); assert.equal(o.on_screen_ok, false); assert.equal(G.roundOut({ ...r, cards: [r.cards[0]] }).on_screen_ok, true); });
+t('stale: a comp older than 30 days is flagged', () => { assert.equal(G.stale({ asof: '2026-11-21' }, '2026-12-21'), false); assert.equal(G.stale({ asof: '2026-11-20' }, '2026-12-21'), true); });
+console.log(n + ' unit checks passed');

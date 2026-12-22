@@ -1,0 +1,84 @@
+{
+ "schema": 1,
+ "data": {
+  "set": {},
+  "feed": {
+   "gen": "2026-12-14"
+  },
+  "rounds": [],
+  "comps": [
+   {
+    "id": "demo-0",
+    "card": "Rookie shortstop, blue refractor /150",
+    "product": "Demo Set",
+    "median": 42,
+    "n": 6,
+    "asof": "2026-12-14",
+    "source": "Demo comp, not a real sale"
+   },
+   {
+    "id": "demo-1",
+    "card": "Rookie catcher, chrome",
+    "product": "Demo Set",
+    "median": 3.25,
+    "n": 18,
+    "asof": "2026-12-14",
+    "source": "Demo comp, not a real sale"
+   },
+   {
+    "id": "demo-2",
+    "card": "All-star insert",
+    "product": "Demo Set",
+    "median": 1.75,
+    "n": 24,
+    "asof": "2026-12-14",
+    "source": "Demo comp, not a real sale"
+   },
+   {
+    "id": "demo-3",
+    "card": "Veteran pitcher auto",
+    "product": "Demo Set",
+    "median": 18.5,
+    "n": 4,
+    "asof": "2026-12-14",
+    "source": "Demo comp, not a real sale"
+   },
+   {
+    "id": "demo-4",
+    "card": "Rookie outfielder, gold /50",
+    "product": "Demo Set",
+    "median": 21,
+    "n": 3,
+    "asof": "2026-12-14",
+    "source": "Demo comp, not a real sale"
+   },
+   {
+    "id": "demo-5",
+    "card": "Rookie quarterback auto /99",
+    "product": "Demo Set",
+    "median": 165,
+    "n": 5,
+    "asof": "2026-12-14",
+    "source": "Demo comp, not a real sale"
+   },
+   {
+    "id": "demo-6",
+    "card": "Base rookie, first year",
+    "product": "Demo Set",
+    "median": 1.25,
+    "n": 60,
+    "asof": "2026-12-14",
+    "source": "Demo comp, not a real sale"
+   },
+   {
+    "id": "demo-7",
+    "card": "Hall of fame throwback",
+    "product": "Demo Set",
+    "median": 6.5,
+    "n": 11,
+    "asof": "2026-12-14",
+    "source": "Demo comp, not a real sale"
+   }
+  ]
+ }
+}
