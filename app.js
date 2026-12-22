@@ -5,9 +5,9 @@ import { createSync } from './kit/sync.js';
 import { fmt } from './kit/fmt.js';
 import { SUPABASE } from './config.js';
 import { ROUND, card, deal, done, score, seedOf, total, validComp } from './app/game.js';
-import { readFeed } from './app/feed.js';
+import { readFeed, readPics } from './app/feed.js';
 
-export const APP_VER = '0.1.0';
+export const APP_VER = '0.3.0';
 export function defaults() { return { set: {}, feed: { gen: '' }, rounds: [], comps: [] }; }
 export const store = createStore({ app: 'guess-the-comp', schema: 1, defaults: defaults(), migrate: {}, demoSeedUrl: new URL('./demo/seed.json', import.meta.url).href });
 export function toRecords(d) {
@@ -26,11 +26,20 @@ export const acct = createAccount(SUPABASE);
 export const sync = createSync({ acct: acct, store: store, app: 'guess-the-comp', appVer: APP_VER, toRecords: toRecords, apply: applyRecord, empty: defaults });
 export function hasUserData() { return store.get().rounds.length > 0; }
 
-let shipped = [];
+let shipped = [], pics = {}; export let goal = 0;
 export const ready = store.ready.then(function () {
   if (store.demo) return;    // demo plays made-up cards only
-  return fetch(new URL('./data/comps.json', import.meta.url).href).then(function (r) { return r.text(); }).then(function (t) { const f = readFeed(t); if (f.ok) shipped = f.comps; }).catch(function () {});
+  const get = function (f) { return fetch(new URL(f, import.meta.url).href).then(function (r) { return r.text(); }); };
+  return Promise.all([
+    get('./data/comps.json').then(function (t) { const f = readFeed(t); if (f.ok) shipped = f.comps; }).catch(function () {}),
+    get('./data/pics.json').then(function (t) { const f = readPics(t); pics = f.pics; goal = f.goal; }).catch(function () {})
+  ]);
 });
+export function pic(id) { const p = pics[id]; return p ? { src: new URL('./' + p.file, import.meta.url).href, w: p.w, h: p.h } : null; }
+// Only cards with a real picture are dealt. Demo cards are made up, so they keep the drawing.
+function pictured(l) { return store.demo ? l : l.filter(function (c) { return pics[c.id]; }); }
+export function deckSize() { return pictured(shippedPool()).length; }
+function preload(r) { if (r) r.cards.forEach(function (c) { const p = pic(c.id); if (p) new Image().src = p.src; }); return r; }
 // Every card you can play: the ones shipped with the app, with your own feed on top.
 export function pool() { const m = {}; shipped.concat(store.get().comps).forEach(function (c) { if (validComp(c)) m[c.id] = c; }); return Object.keys(m).map(function (k) { return m[k]; }); }
 export function shippedPool() { return store.demo ? pool() : shipped; }
@@ -40,16 +49,16 @@ export function round(id) { return store.get().rounds.find(function (r) { return
 export function removeRound(id) { store.update(function (d) { d.rounds = d.rounds.filter(function (r) { return r.id !== id; }); }); }
 // The day's five are dealt from the shipped cards only, so every phone and the Echo get the same ones.
 export function daily(day) {
-  day = day || fmt.day(); const id = 'd-' + day, r = round(id); if (r) return r;
-  const c = deal(shippedPool(), seedOf('gtc ' + day), ROUND); return c ? save({ id: id, kind: 'daily', day: day, made: Date.now(), cards: c.map(card) }) : null;
+  day = day || fmt.day(); const id = 'd-' + day, r = round(id); if (r) return preload(r);
+  const c = deal(pictured(shippedPool()), seedOf('gtc ' + day), ROUND); return c ? preload(save({ id: id, kind: 'daily', day: day, made: Date.now(), cards: c.map(card) })) : null;
 }
 export function extra() {
   const seen = {}; store.get().rounds.slice(-3).forEach(function (r) { r.cards.forEach(function (c) { seen[c.id] = 1; }); });
-  const n = Date.now(), c = deal(pool(), n % 4294967291, ROUND, seen); return c ? save({ id: 'x-' + n.toString(36) + Math.random().toString(36).slice(2, 5), kind: 'extra', made: n, cards: c.map(card) }) : null;
+  const n = Date.now(), c = deal(pictured(pool()), n % 4294967291, ROUND, seen); return c ? preload(save({ id: 'x-' + n.toString(36) + Math.random().toString(36).slice(2, 5), kind: 'extra', made: n, cards: c.map(card) })) : null;
 }
 export function newShort(size) {
   const used = {}; store.get().rounds.forEach(function (r) { if (r.kind === 'short') r.cards.forEach(function (c) { used[c.id] = 1; }); });
-  const n = Date.now(), c = deal(pool(), n % 4294967291, size, used); return c ? save({ id: 's-' + n.toString(36) + Math.random().toString(36).slice(2, 5), kind: 'short', episode: '', made: n, cards: c.map(card) }) : null;
+  const n = Date.now(), c = deal(pictured(pool()), n % 4294967291, size, used); return c ? save({ id: 's-' + n.toString(36) + Math.random().toString(36).slice(2, 5), kind: 'short', episode: '', made: n, cards: c.map(card) }) : null;
 }
 export function guess(id, i, g) { const r = JSON.parse(JSON.stringify(round(id))); if (!r || r.cards[i].score != null) return r; r.cards[i].guess = g; r.cards[i].score = score(g, r.cards[i].comp.median); return save(r); }
 export function editRound(id, p) { return save(Object.assign({}, round(id), p)); }

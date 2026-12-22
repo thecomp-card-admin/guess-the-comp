@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const BASE = process.env.BASE || '/' + PKG.name + '/';
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };
 
 function serve() {
   const srv = http.createServer(function (req, res) {
@@ -85,6 +85,8 @@ function check(name, ok, detail) {
   check('demo shows made-up cards only', await page.evaluate(function (l) { const t = document.body.innerText; return !l.some(function (n) { return t.indexOf(n) >= 0; }); }, ship.map(function (c) { return c.card; })));
   const answers = {}; ship.forEach(function (c) { answers[c.card] = c.median; });
   await page.goto(url + '#play'); await page.reload(); await page.waitForSelector('#lock');
+  const shot = await page.waitForSelector('img.shot'); check('the card on screen is a real picture and it loads', await shot.evaluate(function (i) { return i.decode().then(function () { return i.naturalWidth >= 600; }); }));
+  check('all five of the day have a picture', await page.evaluate(async function () { const P = (await (await fetch('data/pics.json')).json()).pics, r = JSON.parse(localStorage.getItem('guess-the-comp:data')).data.rounds[0]; return r.cards.length === 5 && r.cards.every(function (c) { return P[c.id]; }); }));
   const first = await page.textContent('.what b');
   for (let i = 0; i < 5; i++) {
     const before = await page.evaluate(function () { return document.getElementById('view').innerText; }), nm = await page.textContent('.what b');

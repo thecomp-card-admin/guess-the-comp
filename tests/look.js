@@ -6,7 +6,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..'), PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const L = PKG.look, BASE = '/' + PKG.name + '/', KEY = (L.app || PKG.name) + ':look';
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };
 let bad = 0; const check = function (n, ok, d) { console.log((ok ? 'PASS ' : 'FAIL ') + n + (d && !ok ? ' (' + d + ')' : '')); if (!ok) bad++; };
 
 // Runs in the page: every visible piece of text against the color behind it.

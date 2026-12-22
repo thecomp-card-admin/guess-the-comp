@@ -17,3 +17,9 @@
 .echo .play { flex: 1; min-height: 0; padding: 24px 40px; gap: 20px; } .echo .what { flex: 1; min-height: 0; } .echo .what b { font-size: 2.8rem; } .echo .tag { font-size: 6.4rem; }
 .echo .knob { grid-template-columns: 110px 1fr 110px; gap: 24px; } .echo .knob input[type=range] { min-height: 96px; } .echo .foot .btn { min-height: 110px; font-size: 1.7rem; }
 .echo .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; flex: 1; min-height: 0; } .echo .kv { font-size: 1.25rem; }
+
+/* Real card pictures */
+.shot { display: block; width: auto; height: auto; max-width: 100%; max-height: min(38vh, 420px); border-radius: 12px; }
+.thumb { width: 40px; height: 56px; object-fit: contain; border-radius: 4px; } .rows .r:has(.thumb) { grid-template-columns: 40px minmax(0,1fr) auto; }
+.who { align-items: center; margin: 0; } .who .thumb { width: 52px; height: 73px; }
+.film .shot { max-height: 52vh; margin: 0 auto; }

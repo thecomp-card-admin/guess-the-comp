@@ -5,6 +5,12 @@ export const LO = 0.25, HI = 1000;
 export function validComp(c) {
   return !!(c && Number(c.median) > 0 && Number(c.n) >= 1 && /^\d{4}-\d\d-\d\d$/.test(String(c.asof || '')) && String(c.source || '').trim());
 }
+// The Board can hold a newer 30-day median than the one said in the episode. The game asks about the newest.
+export function newest(c) {
+  const r = c && c.raw2; if (!r || !validComp(r) || (validComp(c) && !(r.asof > c.asof))) return c;
+  return Object.assign({}, c, { median: r.median, n: r.n, asof: r.asof, source: r.source });
+}
+export function monthOf(asof) { const p = String(asof).split('-'); return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(p[1]) - 1] + ' ' + p[0]; }
 export function rng(seed) {
   let a = (seed >>> 0) || 1;
   return function () { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };

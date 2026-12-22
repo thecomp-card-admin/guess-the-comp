@@ -54,3 +54,10 @@ a { color: var(--link); }
 .block .tag[data-n="6"] { font-size: 3.4rem; } .block .tag[data-n="7"] { font-size: 2.9rem; } .block .tag[data-n="8"], .block .tag[data-n="9"] { font-size: 2.35rem; }
 .echo .play > .block .tag[data-n] { font-size: 4rem; } .echo .two .block .tag[data-n] { font-size: 5rem; } .echo .two .block .tag[data-n="7"] { font-size: 3.9rem; } .echo .two .block .tag[data-n="8"], .echo .two .block .tag[data-n="9"] { font-size: 3.6rem; }
 .btn + .small { margin-top: .7rem; }
+
+/* Real pictures: the card is the subject, its name sits under it, never on it */
+.what.real { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: .7rem; padding: .9rem; } .what.real b { font-size: 1.1rem; } .what.real span { margin-top: .1rem; font-size: .85rem; }
+.has-shot { gap: .6rem; } .has-shot .block { margin-top: 0; padding: .7rem 1.1rem; } .has-shot .block .tag { font-size: 2.6rem; } .has-shot .block > .pinch { width: 72px; top: -8px; }
+@media (max-height: 700px) { .shot { max-height: 29vh; } }
+.echo .play.has-shot { display: grid; grid-template-columns: minmax(0, 46%) 1fr; grid-template-rows: auto 1fr auto auto; column-gap: 36px; row-gap: 16px; } .echo .has-shot .top { grid-column: 1 / -1; } .echo .has-shot .what.real { grid-row: 2 / 5; padding: 18px; align-content: center; } .echo .has-shot .shot { max-height: calc(100vh - 300px); }
+.echo .has-shot .what.real b { font-size: 1.5rem; } .echo .has-shot > .block { align-self: center; } .echo .has-shot .foot { margin: 0; } .echo .has-shot .knob { grid-template-columns: 90px 1fr 90px; gap: 16px; } .echo .who .thumb { width: 90px; height: 126px; }

@@ -118,7 +118,13 @@
    "n": 53,
    "asof": "2026-11-23",
    "source": "eBay sold, 30-day median",
-   "product": "2026-27 Topps Flagship Basketball"
+   "product": "2026-27 Topps Flagship Basketball",
+   "raw2": {
+    "median": 156.25,
+    "n": 84,
+    "asof": "2026-12-22",
+    "source": "eBay sold, 30-day median"
+   }
   },
   {
    "id": "4-allen-graves-rc-franchise-fabrics-ff-ag",
@@ -136,7 +142,13 @@
    "n": 24,
    "asof": "2026-11-23",
    "source": "eBay sold, 30-day median",
-   "product": "2026-27 Topps Flagship Basketball"
+   "product": "2026-27 Topps Flagship Basketball",
+   "raw2": {
+    "median": 9.0,
+    "n": 40,
+    "asof": "2026-12-22",
+    "source": "eBay sold, 30-day median"
+   }
   },
   {
    "id": "4-aday-mara-rc-levitation-sp-lv-17",

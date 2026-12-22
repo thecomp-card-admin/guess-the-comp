@@ -1,7 +1,7 @@
 {
   "name": "guess-the-comp",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scripts": {
     "test": "node tests/unit.mjs && node tests/offline.js && node tests/look.js",
     "test:sync": "node tests/sync.js"
@@ -15,6 +15,10 @@
     "settings": "?demo=1#data",
     "phone": [
       "?demo=1#play",
+      "#play",
+      "#play >> #lock",
+      "#shorts >> [data-new='3'] >> [data-film]",
+      "#shorts >> [data-new='3'] >> [data-film] >> .film",
       "?demo=1#play >> #lock",
       "?demo=1#play >> #lock >> #next >> #lock >> #next >> #lock >> #next >> #lock >> #next >> #lock >> #next",
       "?demo=1#scores",
@@ -22,6 +26,8 @@
       "?demo=1#data"
     ],
     "echo": [
+      "echo/",
+      "echo/ >> #lock",
       "echo/?demo=1",
       "echo/?demo=1 >> #lock",
       "echo/?demo=1 >> #lock >> #next >> #lock >> #next >> #lock >> #next >> #lock >> #next >> #lock >> #next"
