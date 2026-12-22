@@ -3,6 +3,7 @@ import * as A from '../app.js';
 import { mountPlay, endList, esc, basis } from './play.js';
 import { done, roundOut, shareText, stale, total } from './game.js';
 import { findComps } from './feed.js';
+import { face, pinch } from './pinch.js';
 import { fmt } from '../kit/fmt.js';
 import { mountBackup, demoBanner, toast } from '../kit/backup.js';
 import { registerSW, wireInstall, wireOnline } from '../kit/pwa.js';
@@ -19,7 +20,7 @@ function vPlay() {
   busy = true;
   mountPlay(view, r.id, { onEnd: function (x) {
     busy = false; const s = A.stats();
-    view.innerHTML = '<section class="card" style="text-align:center"><p class="muted" style="margin:0">' + (x.kind === 'daily' ? "Today's five" : 'Practice round') + '</p><div class="tag">' + total(x) + '</div><p>out of ' + x.cards.length * 100 + (total(x) >= s.best && s.played > 1 ? ', your best yet' : '') + '</p><div class="row wrap gap" style="justify-content:center"><button class="btn" id="again">Play another five</button><button class="btn ghost" id="share">Share</button></div></section><section class="card rows">' + endList(x) + '</section>';
+    view.innerHTML = '<section class="block mint" style="margin-top:1.5rem">' + pinch(face(total(x) / x.cards.length), true) + '<p>' + (x.kind === 'daily' ? "Today's five" : 'Practice round') + '</p><div class="tag">' + total(x) + '</div><p>out of ' + x.cards.length * 100 + (total(x) >= s.best && s.played > 1 ? ', your best yet' : '') + '</p></section><section><div class="row wrap gap"><button class="btn" id="again">Play another five</button><button class="btn ghost" id="share">Share</button></div></section><section class="card rows">' + endList(x) + '</section>';
     $('again').addEventListener('click', function () { const n = A.extra(); if (n) { cur = n.id; vPlay(); window.scrollTo(0, 0); } });
     $('share').addEventListener('click', function () { const t = shareText(x, label(x)); if (navigator.share) navigator.share({ text: t }).catch(function () {}); else navigator.clipboard.writeText(t).then(function () { toast('Copied'); }).catch(function () { toast(t); }); });
   } });
@@ -59,15 +60,15 @@ function swap(id, i) {
 function film(r) {
   const f = document.createElement('div'); f.className = 'film'; f.setAttribute('data-noswipe', ''); f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Tap for the next step');
   document.body.appendChild(f); let i = 0, open = false;
-  const draw = function () { const c = r.cards[i]; f.innerHTML = (store.demo ? '<div class="demo-banner">Demo cards</div>' : '') + '<div class="steps">' + r.cards.map(function (x, k) { return '<i class="' + (k < i ? 'on' : k === i ? 'now' : '') + '"></i>'; }).join('') + '</div><div class="mid"><b>' + esc(c.card) + '</b><span class="muted">' + esc(c.product) + '</span><div class="tag">' + (open ? fmt.money(c.comp.median) : '$ ?') + '</div><span class="small muted" style="min-height:1.5em">' + (open ? basis(c.comp) : '') + '</span></div>'; };
+  const draw = function () { const c = r.cards[i]; f.classList.toggle('open', open); f.innerHTML = (store.demo ? '<div class="demo-banner">Demo cards</div>' : '') + '<div class="steps">' + r.cards.map(function (x, k) { return '<i class="' + (k < i ? 'on' : k === i ? 'now' : '') + '"></i>'; }).join('') + '</div><div class="mid"><b>' + esc(c.card) + '</b><span class="muted">' + esc(c.product) + '</span><div class="tag">' + (open ? fmt.money(c.comp.median) : '$ ?') + '</div><span class="small muted" style="min-height:1.5em">' + (open ? basis(c.comp) : '') + '</span></div>'; };
   const go = function () { if (!open) open = true; else { open = false; i++; if (i >= r.cards.length) { f.remove(); return; } } draw(); };
   f.addEventListener('click', go); f.addEventListener('keydown', function (e) { if (e.key === 'Escape') f.remove(); else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); go(); } }); draw(); f.focus();
 }
 function vData() {
   const d = store.get();
-  view.innerHTML = '<section class="card"><h1>Cards in play</h1><p><b>' + fmt.plural(A.pool().length, 'card') + '</b> with a dated sold price' + (d.comps.length ? ', ' + d.comps.length + ' from your feed (' + fmt.date(d.feed.gen.slice(0, 10) + 'T12:00') + ')' : '') + '.</p><label class="btn">Load feed file<input type="file" id="feed" accept="application/json,.json" hidden></label><p class="small muted">The day\'s five always come from the cards shipped with the app. Your feed adds cards to practice rounds and Shorts.</p></section><section class="card"><h2>Account and sync</h2><div id="account"></div></section><section class="card"><h2>Backup</h2><div id="backup"></div></section><section class="card"><p class="small"><a href="echo/">Echo version</a> · <a href="?demo=1">Demo cards</a> · <a href="./">Real cards</a></p></section>';
+  view.innerHTML = '<section class="card"><h1>Cards in play</h1><p><b>' + fmt.plural(A.pool().length, 'card') + '</b> with a dated sold price' + (d.comps.length ? ', ' + d.comps.length + ' from your feed (' + fmt.date(d.feed.gen.slice(0, 10) + 'T12:00') + ')' : '') + '.</p><label class="btn">Load feed file<input type="file" id="feed" accept="application/json,.json" hidden></label><p class="small muted">The day\'s five always come from the cards shipped with the app. Your feed adds cards to practice rounds and Shorts.</p></section><section class="card"><h2>Light or dark</h2><div id="look"></div><p class="small muted" style="margin:.5rem 0 0">Auto follows this device. On the Echo it also goes dark from 9 PM to 6 AM.</p></section><section class="card"><h2>Account and sync</h2><div id="account"></div></section><section class="card"><h2>Backup</h2><div id="backup"></div></section><section class="card"><p class="small"><a href="echo/">Echo version</a> · <a href="?demo=1">Demo cards</a> · <a href="./">Real cards</a></p></section>';
   $('feed').addEventListener('change', function (e) { const f = e.target.files && e.target.files[0]; if (f) f.text().then(function (t) { const r = A.loadFeed(t); toast(r.ok ? fmt.plural(r.comps.length, 'card') + ' loaded' + (r.bad ? ', ' + r.bad + ' skipped with no source' : '') : r.error, !r.ok); if (r.ok) vData(); }); });
-  mountAccount($('account'), A.acct, A.sync, { store: store, hasData: A.hasUserData, demo: store.demo }); mountBackup($('backup'), store, { onImport: vData });
+  CompLook.mount($('look')); mountAccount($('account'), A.acct, A.sync, { store: store, hasData: A.hasUserData, demo: store.demo }); mountBackup($('backup'), store, { onImport: vData });
 }
 function route() {
   let t = location.hash.slice(1); if (TABS.indexOf(t) < 0) t = 'play'; busy = false;

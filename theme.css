@@ -1,3 +1,56 @@
-/* Guess the Comp identity. Empty until the mockup is approved; runs on Comp Kit defaults. */
-:root { }
-.echo { }
+/* Guess the Comp identity (look OK'd by VP 21 Dec 2026): modeling clay. Cream table, big soft color blocks, Pinch the clay lump.
+   Light on :root, dark on :root[data-look=dark]. The color blocks keep their colors and dark ink in both. */
+:root {
+  --bar: #fffaf0; --bg: #fffaf0; --surface: #f5f0e0; --surface-2: #ebe6d6; --line: #d9d2bd; --text: #0a0a0a; --muted: #5a574c;
+  --accent: #0a0a0a; --accent-ink: #ffffff; --warn: #8a3b00; --bad: #b3202a; --good: #1a5a48; --focus: #7a4fe0; --link: #4a2fa8;
+  --topbar-bg: #fffaf0; --demo-bg: #1a3a3a; --demo-ink: #fffaf0; --step: #1a3a3a;
+  --font: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-display: var(--font); --display-weight: 600; --display-spacing: -.02em;
+  --radius: 22px; --btn-radius: 14px; --border-w: 0px;
+  color-scheme: light;
+}
+:root[data-look=dark] {
+  --bar: #171410; --bg: #171410; --surface: #26221b; --surface-2: #353026; --line: #4d4637; --text: #fff7e8; --muted: #c9c0ad;
+  --accent: #fffaf0; --accent-ink: #0a0a0a; --warn: #ffb084; --bad: #ff9a92; --good: #a4d4c5; --focus: #c9b9f5; --link: #c9b9f5;
+  --topbar-bg: #171410; --demo-bg: #a4d4c5; --demo-ink: #0a0a0a; --step: #a4d4c5;
+  color-scheme: dark;
+}
+a { color: var(--link); }
+.topbar .brand { font-size: 1.2rem; }
+.tabs { gap: .4rem; padding: .25rem 1rem .6rem; } .tabs a { flex: 1; justify-content: center; font-weight: 600; min-height: 44px; background: var(--surface); color: var(--text); padding: .4rem; } .tabs a[aria-current=page] { background: #b8a4ed; color: #0a0a0a; }
+.btn { font-weight: 600; } .btn.ghost { background: var(--surface-2); }
+.look-seg button { border: 0; } input, select { border-color: var(--line); border-radius: 12px; background: var(--bg); }
+.steps i { height: 10px; background: var(--surface-2); } .steps i.on { background: var(--step); } .steps i.now { background: #ff4d8b; }
+.toast { border: 0; background: var(--step); color: var(--bg); border-radius: 14px; } .toast.bad { background: #ff6b5a; color: #0a0a0a; }
+
+/* The clay blocks */
+.what { grid-template-columns: auto minmax(0, 1fr); place-content: center start; align-items: center; gap: 1rem; text-align: left; background: #b8a4ed; color: #0a0a0a; min-height: 0; padding: 1.1rem; }
+.what b { font-weight: 600; font-size: 1.4rem; letter-spacing: -.02em; } .what span { display: block; margin-top: .4rem; color: #0a0a0a; }
+.art { width: 108px; border-radius: 12px; background: #fffaf0; padding: 8px 8px 16px; transform: rotate(-3deg); } .art > div { border-radius: 7px; background: #1a3a3a; padding: 14px 14px 0; } .art svg { display: block; width: 100%; } .art i { display: block; height: 5px; width: 60%; border-radius: 9px; background: #e3dcc8; margin: 10px auto 0; }
+.block { position: relative; border-radius: 22px; padding: 1.1rem; color: #0a0a0a; } .block .muted, .block .small { color: #0a0a0a; } .block p { margin: 0; }
+.block .tag { text-align: left; letter-spacing: -.04em; font-weight: 600; font-size: 4rem; } .block h2 { margin: .1rem 0 0; font-size: 1.15rem; }
+.pink { background: #ff4d8b; } .mint { background: #a4d4c5; } .clay { background: var(--surface); color: var(--text); } .clay .muted { color: var(--muted); }
+.pinch { display: block; width: 104px; } .block > .pinch { position: absolute; right: 12px; top: -26px; }
+.play .block { margin-top: .9rem; } .play .mint { margin-top: 0; display: flex; justify-content: space-between; align-items: baseline; } .mint b { font-size: 1.7rem; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.play .steps + p { margin-bottom: -.4rem !important; }
+.knob .btn { font-size: 1.5rem; padding: 0; } .knob input[type=range] { accent-color: #ff4d8b; }
+.nums b { font-weight: 600; } .nums div { background: var(--surface-2); border-radius: 14px; padding: .6rem .2rem; } .nums div:nth-child(1) { background: #b8a4ed; } .nums div:nth-child(2) { background: #a4d4c5; } .nums div:nth-child(3) { background: #ffb084; } .nums div:nth-child(4) { background: #ff4d8b; } .nums div, .nums span { color: #0a0a0a; }
+.pinch.pop { animation: pinch-pop .5s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 100%; } @keyframes pinch-pop { 0% { transform: scale(1.25, .5); } 55% { transform: scale(.9, 1.14); } }
+.pinch[data-m=oops] { transform: scale(1.12, .84); transform-origin: 50% 100%; }
+
+/* Film view (screen recording): lavender for the question, pink for the answer */
+.film { background: #b8a4ed; color: #0a0a0a; } .film.open { background: #ff4d8b; } .film .muted, .film .mid b { color: #0a0a0a; } .film .steps i { background: rgba(255,250,240,.55); } .film .steps i.on { background: #1a3a3a; } .film .steps i.now { background: #0a0a0a; } .film .mid b { font-weight: 600; letter-spacing: -.02em; } .film .tag { font-weight: 600; letter-spacing: -.04em; }
+
+/* Echo */
+.echo { --bg: #fffaf0; --surface: #f5f0e0; --surface-2: #ebe6d6; --line: #d9d2bd; --text: #0a0a0a; --muted: #5a574c; }
+.echo[data-look=dark] { --bg: #0f0d0a; --surface: #26221b; --surface-2: #353026; --line: #4d4637; --text: #fff7e8; --muted: #c9c0ad; }
+.echo .top { display: flex; align-items: center; gap: 24px; } .echo .top .steps { flex: 1; } .echo .steps i { height: 14px; }
+.echo .what { padding: 20px 32px; gap: 36px; border-radius: 32px; } .echo .art { width: 150px; } .echo .what b { font-size: 2.5rem; }
+.echo .block { border-radius: 32px; padding: 26px 32px; margin: 0; } .echo .block .tag { font-size: 5.4rem; } .echo .two > .block > .pinch { width: 160px; right: 20px; top: -44px; }
+.echo .play > .block .tag { font-size: 4rem; } .echo .play > .block > .pinch { width: 128px; top: 2px; } .echo .play > .block { padding: 12px 32px; }
+.echo .two > .block { min-height: 330px; display: flex; flex-direction: column; justify-content: center; } .echo .two .block h2 { font-size: 1.6rem; }
+.echo .two .block.mint .tag { font-size: 6.4rem; } .echo .two .stack .mint { padding: 16px 24px; }
+.look-btn { border-width: 2px; }
+/* Long prices shrink so Pinch never sits on a number */
+.block .tag[data-n="6"] { font-size: 3.4rem; } .block .tag[data-n="7"] { font-size: 2.9rem; } .block .tag[data-n="8"], .block .tag[data-n="9"] { font-size: 2.35rem; }
+.echo .play > .block .tag[data-n] { font-size: 4rem; } .echo .two .block .tag[data-n] { font-size: 5rem; } .echo .two .block .tag[data-n="7"] { font-size: 3.9rem; } .echo .two .block .tag[data-n="8"], .echo .two .block .tag[data-n="9"] { font-size: 3.6rem; }
+.btn + .small { margin-top: .7rem; }

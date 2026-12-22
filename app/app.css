@@ -1,4 +1,4 @@
-/* Layout only. The look comes from theme.css once the mockup is approved. */
+/* Layout only. The look lives in theme.css. */
 .steps { display: flex; gap: .35rem; } .steps i { flex: 1; height: 8px; border-radius: 99px; background: var(--surface-2); } .steps i.on { background: var(--accent); } .steps i.now { background: var(--warn); }
 .play { display: flex; flex-direction: column; gap: 1rem; min-height: 60vh; }
 .what { display: grid; place-content: center; text-align: center; min-height: 11rem; padding: 1.5rem 1rem; }
