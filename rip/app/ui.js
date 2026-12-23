@@ -1,15 +1,16 @@
-// Rip Along: Episodes, Daily five, Scores.
+// Rip Along: Episodes, Rip a box, Daily five, Scores.
 import { createStore } from '../kit/store.js';
 import { fmt } from '../kit/fmt.js';
 import { registerSW } from '../kit/pwa.js';
 import { wireSwipe } from '../kit/swipe.js';
 import { boxes, daily, mood, nextStop, paysOff, score, streak, tally } from './rules.js';
 import { mount } from './player.js';
+import { boxLine, vBox } from './boxui.js';
 import { FOOT, basis, dots, esc, knobHTML, listHTML, money, month, photo, revealHTML, share, toast, tv, wireKnob } from './parts.js';
 
 const store = createStore({ app: 'rip-along', schema: 1, defaults: { eps: {}, days: {} } });
 const view = document.getElementById('view'), chip = document.getElementById('chip'), logo = document.getElementById('logo');
-let E = [], deck = null, pl = null, leave = null;
+let E = [], deck = null, box = null, pl = null, leave = null;
 const START = 2;   // where the slider opens
 function my(ep) { return store.get().eps[ep] || { got: {} }; }
 function save(ep, f) { store.update(function (d) { const m = d.eps[ep] || (d.eps[ep] = { got: {} }); f(m); m.on = Date.now(); }); }
@@ -126,22 +127,22 @@ function vScores() {
   const s = streak(Object.fromEntries(days.map(function (k) { return [k, 1]; })), fmt.day());
   view.innerHTML = '<div class="day"><h1 class="big-h">Your eye for a price</h1><div class="tiles"><div class="pts"><span>Day streak</span><b>' + s + '</b></div><div><span>Best five</span><b>' + (pts.length ? Math.max.apply(null, pts) : '\u2013') + '</b></div><div><span>Average</span><b>' + (pts.length ? Math.round(pts.reduce(function (a, b) { return a + b; }, 0) / pts.length) : '\u2013') + '</b></div></div><h2>Episodes</h2><div class="list">' +
     E.map(function (e) { const m = my(e.ep), t = tally(e.rounds, m.got), n = t.called + t.passed; return '<a class="li" href="#rip/' + e.ep + '"><span>Episode ' + e.ep + '<small>' + (n ? n + ' of ' + e.rounds.length + ' cards' : 'Not played yet') + (m.best ? ', best ' + m.best : '') + '</small></span><b>' + (n ? t.pts : '\u2013') + '</b></a>'; }).join('') + '</div>' +
-    (days.length ? '<h2>Daily five</h2><div class="list">' + days.slice(0, 14).map(function (k) { return '<div class="li"><span>' + fmt.date(k + 'T12:00') + '</span><b>' + d.days[k].pts + '</b></div>'; }).join('') + '</div>' : '') +
-    '<h2>Light or dark</h2><div id="look"></div><h2>What this page keeps</h2><p class="fine">Your guesses and scores stay in this browser. We don\u2019t get them, and there is nothing to sign in to. The video is YouTube\u2019s own player and loads only when you open an episode. By playing it you agree to the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a>. YouTube collects data as set out in the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>.</p><h2>How a price is picked</h2><p class="fine">Each price is the middle one of the eBay sales in the 30 days before the date shown. 100 points if you are within 2%, and 0 if you are five times off.</p><button type="button" class="btn soft wide" id="wipe">Clear my scores</button></div>' + FOOT;
+    (days.length ? '<h2>Daily five</h2><div class="list">' + days.slice(0, 14).map(function (k) { return '<div class="li"><span>' + fmt.date(k + 'T12:00') + '</span><b>' + d.days[k].pts + '</b></div>'; }).join('') + '</div>' : '') + boxLine(box, d.box) +
+    '<h2>Light or dark</h2><div id="look"></div><h2>What this page keeps</h2><p class="fine">Your guesses, scores and boxes stay in this browser. We don\u2019t get them, and there is nothing to sign in to. The video is YouTube\u2019s own player and loads only when you open an episode. By playing it you agree to the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a>. YouTube collects data as set out in the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>.</p><h2>How a price is picked</h2><p class="fine">Each price is the middle one of the eBay sales in the 30 days before the date shown. 100 points if you are within 2%, and 0 if you are five times off.</p><button type="button" class="btn soft wide" id="wipe">Clear my scores</button></div>' + FOOT;
   CompLook.mount(document.getElementById('look'));
-  document.getElementById('wipe').addEventListener('click', function () { if (confirm('Clear every guess and score in this browser?')) { store.reset(); vScores(); toast('Cleared'); } });
+  document.getElementById('wipe').addEventListener('click', function () { if (confirm('Clear every guess, score and box in this browser?')) { store.reset(); vScores(); toast('Cleared'); } });
 }
 
 function route() {
   if (leave) { leave(); leave = null; }
-  const h = location.hash.slice(1).split('/'), t = ['rip', 'daily', 'scores'].indexOf(h[0]) < 0 ? 'rip' : h[0];
+  const h = location.hash.slice(1).split('/'), t = ['rip', 'box', 'daily', 'scores'].indexOf(h[0]) < 0 ? 'rip' : h[0];
   document.querySelectorAll('nav.tabs a').forEach(function (a) { if (a.getAttribute('href') === '#' + t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  face('wait'); top(''); if (t === 'daily') vDaily(); else if (t === 'scores') vScores(); else if (h[1]) vRip(h[1]); else vList();
+  face('wait'); top(''); if (t === 'box') leave = vBox({ B: box, view: view, store: store, face: face, top: top }); else if (t === 'daily') vDaily(); else if (t === 'scores') vScores(); else if (h[1]) vRip(h[1]); else vList();
 }
 window.addEventListener('hashchange', function () { route(); window.scrollTo(0, 0); });
 // Tapping Episodes while in one goes back to the list (the hash is different, so this is a normal link).
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && /^#daily/.test(location.hash) && view.dataset.day && view.dataset.day !== fmt.day()) route(); view.dataset.day = fmt.day(); });
 const get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
-Promise.all([get('data/episodes.json'), get('data/daily.json')]).then(function (a) { E = a[0].episodes; deck = a[1]; view.dataset.day = fmt.day(); route(); wireSwipe({ ignore: '.knob, .screen' }); })
+Promise.all([get('data/episodes.json'), get('data/daily.json'), get('data/box.json')]).then(function (a) { E = a[0].episodes; deck = a[1]; box = a[2]; view.dataset.day = fmt.day(); route(); wireSwipe({ ignore: '.knob, .screen' }); })
   .catch(function () { view.innerHTML = '<div class="mid"><h1>That did not load.</h1><p>Check your connection and try again.</p></div>'; });
 registerSW('sw.js');

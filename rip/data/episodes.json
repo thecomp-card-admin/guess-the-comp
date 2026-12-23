@@ -79,16 +79,6 @@
      "h": 840
     },
     {
-     "id": "4-zion-williamson-derik-queen-244-diamante",
-     "card": "Zion Williamson / Derik Queen #244 Diamante",
-     "stop": 56.75,
-     "at": 57.2,
-     "p": 3.0,
-     "n": 2,
-     "d": "2026-11-23",
-     "src": "eBay sold, 30-day median"
-    },
-    {
      "id": "4-aj-dybantsa-rc-no-limit-nl-1",
      "card": "AJ Dybantsa RC No Limit #NL-1",
      "stop": 63.75,
@@ -126,24 +116,6 @@
      "pic": "cards/4-kawhi-leonard-stars-of-the-nba-snba-13.webp",
      "w": 600,
      "h": 840
-    },
-    {
-     "id": "4-aj-dybantsa-rc-256-holo-foil",
-     "card": "AJ Dybantsa RC #256 Holo Foil",
-     "stop": 92.95,
-     "at": 93.4,
-     "p": 13.75,
-     "n": 24,
-     "d": "2026-11-23",
-     "src": "eBay sold, 30-day median",
-     "pic": "cards/4-aj-dybantsa-rc-256-holo-foil.webp",
-     "w": 600,
-     "h": 840,
-     "now": {
-      "p": 9.0,
-      "n": 40,
-      "d": "2026-12-22"
-     }
     },
     {
      "id": "4-aj-dybantsa-rc-new-applicants-auto-naa-ad",
