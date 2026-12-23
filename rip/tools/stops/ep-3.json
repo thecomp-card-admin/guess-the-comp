@@ -1,0 +1,78 @@
+{
+ "episode": "3",
+ "video": "2026-12-05_series2-hobby_longform.mp4",
+ "rounds": [
+  {
+   "id": "3-pete-crow-armstrong-glove-work-gw-18",
+   "stop": 28.95,
+   "at": 29.4,
+   "shown": 1.69
+  },
+  {
+   "id": "3-freddie-freeman-glove-work-gw-29",
+   "stop": 37.75,
+   "at": 38.2,
+   "shown": 1.5
+  },
+  {
+   "id": "3-brice-turang-glove-work-gw-58",
+   "stop": 52.35,
+   "at": 52.8,
+   "shown": 1.51
+  },
+  {
+   "id": "3-andrew-painter-rc-1991-topps-autograph-91a-apa",
+   "stop": 68.55,
+   "at": 69.0,
+   "shown": 20.03
+  },
+  {
+   "id": "3-manny-machado-614-yellow-rainbow-foil-399-311-399",
+   "stop": 78.55,
+   "at": 79.0,
+   "shown": 2.5
+  },
+  {
+   "id": "3-willie-mays-glove-work-gw-6",
+   "stop": 89.18,
+   "at": 89.63,
+   "shown": 1.35
+  },
+  {
+   "id": "3-aaron-judge-crooked-numbers-cn-1",
+   "stop": 96.15,
+   "at": 96.6,
+   "shown": 1.62
+  },
+  {
+   "id": "3-munetaka-murakami-rc-503-base",
+   "stop": 103.35,
+   "at": 103.8,
+   "shown": 1.25
+  },
+  {
+   "id": "3-chase-delauter-rc-458-base",
+   "stop": 106.95,
+   "at": 107.4,
+   "shown": 1.27
+  },
+  {
+   "id": "3-nolan-mclean-rc-1991-topps-chrome-mojo-91c2-26",
+   "stop": 116.15,
+   "at": 116.6,
+   "shown": 1.99
+  },
+  {
+   "id": "3-christian-yelich-1991-all-star-chrome-mojo-91asc-36",
+   "stop": 123.55,
+   "at": 124.0,
+   "shown": 1.0
+  },
+  {
+   "id": "3-frank-thomas-1991-all-star-chrome-mojo-91asc-11",
+   "stop": 127.55,
+   "at": 128.0,
+   "shown": 2.37
+  }
+ ]
+}

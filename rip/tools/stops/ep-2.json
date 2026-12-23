@@ -1,0 +1,34 @@
+{
+ "episode": "2",
+ "video": "2026-11-28_flagship-hanger_longform.mp4",
+ "rounds": [
+  {
+   "id": "2-breece-hall-162-diamante-foil",
+   "stop": 114.3,
+   "at": 114.8,
+   "shown": 1.51,
+   "by_eye": "Handwritten price font the reader cannot read; times and prices read off the frames on 2026-12-22"
+  },
+  {
+   "id": "2-matthew-stafford-nfls-40-nfl-stars",
+   "stop": 122.5,
+   "at": 122.9,
+   "shown": 1.0,
+   "by_eye": "Handwritten price font the reader cannot read; times and prices read off the frames on 2026-12-22"
+  },
+  {
+   "id": "2-matthew-stafford-1991-topps-91tf-22",
+   "stop": 130.5,
+   "at": 130.9,
+   "shown": 1.47,
+   "by_eye": "Handwritten price font the reader cannot read; times and prices read off the frames on 2026-12-22"
+  },
+  {
+   "id": "2-jonathan-taylor-topps-profiles-tp-8",
+   "stop": 138.4,
+   "at": 138.8,
+   "shown": 0.99,
+   "by_eye": "Handwritten price font the reader cannot read; times and prices read off the frames on 2026-12-22"
+  }
+ ]
+}

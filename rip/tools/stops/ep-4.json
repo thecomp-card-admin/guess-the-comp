@@ -1,0 +1,74 @@
+{
+ "episode": "4",
+ "video": "FINAL_2026-12-03_ep4-basketball-flagship_longform.mp4",
+ "rounds": [
+  {
+   "id": "4-allen-graves-rc-franchise-fabrics-ff-ag",
+   "stop": 19.72,
+   "at": 20.17,
+   "shown": 13.49
+  },
+  {
+   "id": "4-aday-mara-rc-levitation-sp-lv-17",
+   "stop": 29.08,
+   "at": 29.53,
+   "shown": 10.25
+  },
+  {
+   "id": "4-mikel-brown-jr-rc-generation-now-gn-6",
+   "stop": 36.62,
+   "at": 37.07,
+   "shown": 1.79
+  },
+  {
+   "id": "4-otega-oweh-rc-no-limit-nl-20",
+   "stop": 43.35,
+   "at": 43.8,
+   "shown": 1.35
+  },
+  {
+   "id": "4-cameron-boozer-rc-rookie-code-rc-3",
+   "stop": 50.15,
+   "at": 50.6,
+   "shown": 2.0
+  },
+  {
+   "id": "4-zion-williamson-derik-queen-244-diamante",
+   "stop": 56.75,
+   "at": 57.2,
+   "shown": 3.0
+  },
+  {
+   "id": "4-aj-dybantsa-rc-no-limit-nl-1",
+   "stop": 63.75,
+   "at": 64.2,
+   "shown": 2.61
+  },
+  {
+   "id": "4-ja-morant-poster-factory-pf-9",
+   "stop": 70.75,
+   "at": 71.2,
+   "shown": 1.75
+  },
+  {
+   "id": "4-kawhi-leonard-stars-of-the-nba-snba-13",
+   "stop": 73.95,
+   "at": 74.4,
+   "shown": 1.25
+  },
+  {
+   "id": "4-aj-dybantsa-rc-256-holo-foil",
+   "stop": 92.95,
+   "at": 93.4,
+   "shown": 13.75
+  },
+  {
+   "id": "4-aj-dybantsa-rc-new-applicants-auto-naa-ad",
+   "stop": 112.9,
+   "at": 113.3,
+   "shown": 238.88,
+   "by_eye": "YouTube's own cover image for this episode prints $239, so the aired price is no secret. It stops right after the video says it is sliding (112.8) and asks for the newest dated price instead",
+   "ask": "now"
+  }
+ ]
+}

@@ -1,10 +1,11 @@
 {
   "name": "guess-the-comp",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "scripts": {
     "test": "node tests/unit.mjs && node tests/offline.js && node tests/look.js",
-    "test:sync": "node tests/sync.js"
+    "test:sync": "node tests/sync.js",
+    "test:rip": "node rip/tests/unit.mjs && node rip/tests/app.js"
   },
   "devDependencies": {
     "pg": "^8.23.1",
