@@ -6,7 +6,7 @@ import { wireSwipe } from '../kit/swipe.js';
 import { boxes, daily, mood, nextStop, paysOff, score, streak, tally } from './rules.js';
 import { mount } from './player.js';
 import { boxLine, vBox } from './boxui.js';
-import { FOOT, basis, dots, esc, knobHTML, listHTML, money, month, photo, revealHTML, share, toast, tv, wireKnob } from './parts.js';
+import { FOOT, basis, dots, esc, knobHTML, listHTML, money, month, photo, revealHTML, share, toast, tv, wireKnob, wireZoom } from './parts.js';
 
 const store = createStore({ app: 'rip-along', schema: 1, defaults: { eps: {}, days: {} } });
 const view = document.getElementById('view'), chip = document.getElementById('chip'), logo = document.getElementById('logo');
@@ -143,6 +143,6 @@ window.addEventListener('hashchange', function () { route(); window.scrollTo(0, 
 // Tapping Episodes while in one goes back to the list (the hash is different, so this is a normal link).
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && /^#daily/.test(location.hash) && view.dataset.day && view.dataset.day !== fmt.day()) route(); view.dataset.day = fmt.day(); });
 const get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
-Promise.all([get('data/episodes.json'), get('data/daily.json'), get('data/box.json')]).then(function (a) { E = a[0].episodes; deck = a[1]; box = a[2]; view.dataset.day = fmt.day(); route(); wireSwipe({ ignore: '.knob, .screen' }); })
+Promise.all([get('data/episodes.json'), get('data/daily.json'), get('data/box.json')]).then(function (a) { E = a[0].episodes; deck = a[1]; box = a[2]; view.dataset.day = fmt.day(); route(); wireSwipe({ ignore: '.knob, .screen' }); wireZoom(); })
   .catch(function () { view.innerHTML = '<div class="mid"><h1>That did not load.</h1><p>Check your connection and try again.</p></div>'; });
 registerSW('sw.js');

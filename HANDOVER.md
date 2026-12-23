@@ -4,6 +4,7 @@ v0.3.0 (12-22): real card pictures.
 - `cards/<card id>.webp` is our own photo, squared up from our own footage. `data/pics.json` says which card has one. Only cards with a picture are dealt; demo cards keep the drawing
 - Add a card: put its comp in `data/comps.json`, its photo in `cards/`, one line in `data/pics.json`. Use a new file name when a photo is replaced. Under 120 KB, 600x840 (840x600 for a sideways card)
 - Pictures come from our own camera only. Never a listing photo, a stock photo or an AI-made card
+- `hold` in pics.json: cards taken out because their name or price is wrong. Never dealt. To put one back, fix it in `data/comps.json` and move its line back under `pics`
 - `goal` in pics.json is the deck target (500). The Data tab counts toward it
 - When the feed carries a newer median (`raw2`) the game asks about that one. The question names the month, so an older comp stays true
 - `sw.js` keeps pictures in their own cache; a new version does not download the deck again

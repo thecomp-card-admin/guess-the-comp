@@ -3,6 +3,14 @@
 import { esc } from './parts.js';
 const INK = '#0e0f0c', FOREST = '#163300', LIME = '#9fe870', MINT = '#e2f6d5', PEACH = '#ffc091', LEAF = '#c5edab', FONT = "'Inter Variable', Inter, system-ui, sans-serif";
 const EDGE = { Aqua: '#5fd7d0', Yellow: '#ffe66b', Purple: '#a78bfa', Blue: '#60a5fa', Green: '#34a853', Gold: '#ffd11a', Orange: '#ff9a4d', Black: '#0e0f0c', Red: '#ef4444', Pink: '#ff9ecb', Wood: '#b08057', FoilFractor: '#ffd11a', Platinum: '#d5dde0' };
+const TINT = [MINT, '#ffe1cc', LEAF, '#fff0b8'];
+// What the edge of a card looks like from outside the pack. Peach is every plain insert, auto and relic, so an edge is a hint, not the answer.
+export function edge(r) {
+  if (!r) return { c: '#ffffff', s: 'white' }; const w = (r.v || (/^Golden/.test(r.n) ? 'Gold' : '')).split(' ')[0], thick = r.k === 'relic';
+  if (r.v === 'Victory') return { c: '#8fa39a', s: 'checkered' }; if (r.v === 'Rainbow Foil') return { c: '#bdf3e4', s: 'shiny', thick: thick };
+  if (EDGE[w]) return { c: EDGE[w], s: { FoilFractor: 'gold', Platinum: 'silver', Wood: 'wooden' }[w] || w.toLowerCase(), thick: thick };
+  return r.k === 'foil' ? { c: '#ffffff', s: 'white' } : { c: PEACH, s: 'peach', thick: thick };
+}
 function tag(n, a) { return '<' + n + Object.keys(a).map(function (k) { return ' ' + k + '="' + a[k] + '"'; }).join('') + '/>'; }
 function rect(x, y, w, h, f, r) { return tag('rect', { x: x, y: y, width: w, height: h, rx: r || 0, fill: f }); }
 function path(d, a) { return tag('path', Object.assign({ d: d, fill: 'none' }, a)); }
@@ -22,7 +30,7 @@ function mark(r) {   // centre 100, 160, about 92 wide
   return path('M58 204V166H78V204ZM90 204V142H110V204ZM122 204V116H142V204Z', { fill: PEACH, stroke: PEACH, 'stroke-width': 4, 'stroke-linejoin': 'round' });
 }
 export function cardArt(r) {
-  const c = r.v === 'Rainbow Foil' ? MINT : EDGE[(r.v || '').split(' ')[0]] || '#ffffff'; let b = rect(0, 0, 200, 280, c, 12), q = '';
+  const c = r.v === 'Victory' ? '#ffffff' : edge(r).c; let b = rect(0, 0, 200, 280, c, 12), q = '';
   if (r.v === 'Victory') { for (let i = 0; i < 25; i++) for (let j = 0; j < 35; j++) if ((i < 2 || i > 22 || j < 2 || j > 32) && (i + j) % 2) q += 'M' + i * 8 + ' ' + j * 8 + 'h8v8h-8z'; b += path(q, { fill: '#8fa39a' }); }
   const m = r.v === 'Victory' ? 16 : 9; b += rect(m, m, 200 - 2 * m, 280 - 2 * m, FOREST, 6);
   let L = wrap(r.n, 11), z = 25; if (L.length > 3 || L.some(function (l) { return l.length > 12; })) { L = wrap(r.n, 15); z = 19; } if (L.length > 4) { L = wrap(r.n, 18); z = 16; }
@@ -30,6 +38,19 @@ export function cardArt(r) {
   SAY[r.k].forEach(function (s, i) { t.push({ s: s, x: 24, y: 240 + i * 19, z: 15.5, w: 600, c: MINT }); });
   return { w: 200, h: 280, art: b + mark(r), shine: 'M128 9H168L32 271H9V238Z|M182 9H191V24L62 271H46Z|M191 60V104L104 271H82Z', text: t, alt: r.n + ', a made-up card with no player on it' };
 }
+// Base cards: eight drawings of ours, so twelve of them are not twelve of the same.
+const DRAW = [
+  function () { return tag('circle', { cx: 100, cy: 158, r: 62, fill: '#ff9a4d' }) + path('M38 158H162M100 96V220M57 114C84 140 84 176 57 202M143 114C116 140 116 176 143 202', { stroke: FOREST, 'stroke-width': 5 }); },
+  function () { return rect(40, 86, 120, 84, '#fff', 8) + tag('rect', { x: 40, y: 86, width: 120, height: 84, rx: 8, fill: 'none', stroke: FOREST, 'stroke-width': 6 }) + tag('rect', { x: 78, y: 116, width: 44, height: 34, fill: 'none', stroke: FOREST, 'stroke-width': 5 }) + line('M66 172H134', 9, '#ff9a4d') + path('M70 176 82 226M88 176 94 226M112 176 106 226M130 176 118 226M74 194H126M79 212H121', { stroke: FOREST, 'stroke-width': 3.5 }); },
+  function () { return path('M62 88H84C86 112 114 112 116 88H138C138 118 146 128 158 134V228H42V134C54 128 62 118 62 88Z', { fill: FOREST }) + path('M58 150H142M58 212H142', { stroke: LIME, 'stroke-width': 6 }) + face(76, 162, 48); },
+  function () { return path('M44 118H92C96 140 118 152 148 158 162 161 166 172 166 190H44Z', { fill: FOREST }) + rect(38, 190, 134, 16, '#ff9a4d', 8) + line('M94 136 108 128M102 146 117 138M112 154 126 147', 5, LIME) + path('M44 150C64 156 74 172 74 190H44Z', { fill: LIME }); },
+  function () { return path('M50 132H168V156H134A44 44 0 1 1 50 160Z', { fill: FOREST }) + tag('circle', { cx: 91, cy: 164, r: 19, fill: LIME }) + line('M64 108 56 94M92 104V88M120 108 128 94', 7, '#ff9a4d'); },
+  function () { return rect(34, 100, 132, 108, FOREST, 14) + line('M66 126V182M134 126V182', 1, FOREST) + ['M56 126H84V182H56V126M56 154H84', 'M116 126H144V154H116V182H144'].map(function (d) { return line(d, 8, LIME); }).join('') + tag('circle', { cx: 100, cy: 142, r: 5, fill: PEACH }) + tag('circle', { cx: 100, cy: 166, r: 5, fill: PEACH }); },
+  function () { return rect(36, 84, 128, 144, '#ff9a4d', 6) + path('M36 84H164V228H36ZM70 84V160H130V84M70 160A30 30 0 0 0 130 160M48 84V130A52 52 0 0 0 152 130V84', { stroke: FOREST, 'stroke-width': 5 }) + tag('circle', { cx: 100, cy: 102, r: 7, fill: 'none', stroke: FOREST, 'stroke-width': 5 }); },
+  function () { return face(40, 92, 120); }
+];
+export function baseArt(i) { return { w: 200, h: 280, art: rect(0, 0, 200, 280, '#ffffff', 12) + rect(9, 9, 182, 262, tint(i), 6) + DRAW[i % 8](), shine: '', text: [{ s: 'Base card', x: 24, y: 48, z: 27, w: 900, c: FOREST }, { s: 'Made up, no player', x: 24, y: 256, z: 15.5, w: 600, c: FOREST }], alt: 'A made-up base card with no player on it' }; }
+export function tint(i) { return TINT[(i + (i >> 2)) % 4]; }
 export function backArt() { return { w: 200, h: 280, art: rect(0, 0, 200, 280, '#ffffff', 12) + rect(9, 9, 182, 262, FOREST, 6) + face(46, 74, 108), shine: '', text: [{ s: 'RIP ALONG', x: 100, y: 214, z: 24, w: 900, c: LIME, mid: 1 }], alt: 'A card, face down' }; }
 export function packArt() {   // the whole pack, strip on top: 232 x 334, the strip is the top 38
   let l = ''; [7, 13, 26, 312, 318, 325].forEach(function (y) { l += 'M0 ' + y + 'H232'; });
@@ -45,6 +66,13 @@ export function paint(a, scale) {
     x.drawImage(i, 0, 0, c.width, c.height); x.scale(k, k);
     a.text.forEach(function (t) { x.font = t.w + ' ' + t.z + 'px ' + FONT; if ('letterSpacing' in x) x.letterSpacing = (t.w > 800 ? -t.z * .035 : 0) + 'px'; x.textAlign = t.mid ? 'center' : 'left'; x.fillStyle = t.c; x.fillText(t.s, t.x, t.y); }); return c;
   })) : Promise.reject(new Error('no decode'));
+}
+// Our own photo of a card, on a canvas. A sideways card is painted turned, because the 3D card stands up.
+export function snap(u) { const i = new Image(); i.src = u.pic; return i.decode().then(function () { const c = document.createElement('canvas'), x = c.getContext('2d'), wide = u.w > u.h; c.width = 840; c.height = 1176; if (wide) { x.translate(840, 0); x.rotate(Math.PI / 2); x.drawImage(i, 0, 0, 1176, 840); } else x.drawImage(i, 0, 0, 840, 1176); return c; }); }
+// The opened pack, seen from the front. The cards slide up out of it.
+export function svgPouch() {
+  let d = 'M4 58'; for (let x = 4, n = 0; x < 236; x += 6) d += 'L' + x + ' ' + (n++ % 2 ? 53 : 58); let z = 'L236 352'; for (let x = 236, n = 0; x > 4; x -= 8) z += 'L' + x + ' ' + (n++ % 2 ? 358 : 352);
+  return '<svg viewBox="4 51 232 308" aria-hidden="true">' + path(d + 'L236 56' + z + 'L4 358Z', { fill: FOREST }) + path('M150 56H196L44 350H4V338Z', { fill: MINT, opacity: .2 }) + path('M212 56H224L72 350H60Z', { fill: PEACH, opacity: .42 }) + face(46, 108, 148) + words({ text: [{ s: 'RIP ALONG', x: 120, y: 284, z: 33, w: 900, c: LIME, mid: 1 }] }) + '</svg>';
 }
 // The plain pack. t = 0 to 100, how far the strip is torn.
 export function svgPack(t) {

@@ -99,12 +99,6 @@
    "h": 840,
    "from": "own footage"
   },
-  "4-aj-dybantsa-rc-256-holo-foil": {
-   "file": "cards/4-aj-dybantsa-rc-256-holo-foil.webp",
-   "w": 600,
-   "h": 840,
-   "from": "own footage"
-  },
   "4-aj-dybantsa-rc-new-applicants-auto-naa-ad": {
    "file": "cards/4-aj-dybantsa-rc-new-applicants-auto-naa-ad.webp",
    "w": 840,
@@ -158,6 +152,15 @@
    "w": 600,
    "h": 840,
    "from": "own footage"
+  }
+ },
+ "hold": {
+  "4-aj-dybantsa-rc-256-holo-foil": {
+   "file": "cards/4-aj-dybantsa-rc-256-holo-foil.webp",
+   "w": 600,
+   "h": 840,
+   "from": "own footage",
+   "why": "Wrong version name: it looks like Victory, not Holo Foil. Back in once it is priced as Victory (22 Dec 2026)"
   }
  }
 }

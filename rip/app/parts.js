@@ -12,7 +12,12 @@ const FACE = {
 export function tv(face, size) { return '<svg class="tv" width="' + size + '" height="' + size + '" viewBox="0 0 40 40" aria-hidden="true"><path class="tv-ant" d="M13 3 20 10 27 3"/><rect class="tv-body" x="2" y="9" width="36" height="28" rx="9"/><rect class="tv-glass" x="7" y="14" width="26" height="18" rx="5"/><g class="tv-face" fill="none" stroke="currentColor" stroke-linecap="round">' + FACE[face] + '</g></svg>'; }
 export function month(d) { return new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }); }
 export function basis(r) { return (r.n === 2 ? 'Middle of 2' : 'Middle price of ' + r.n) + ' eBay sales, 30 days to ' + fmt.date(r.d + 'T12:00'); }
-export function photo(r, cls) { return r.pic ? '<img class="' + cls + (r.w > r.h ? ' wide' : '') + '" src="' + esc(r.pic) + '" width="' + r.w + '" height="' + r.h + '" alt="' + esc(r.card) + '">' : ''; }
+// Tap a card photo to see it as big as the screen.
+export function wireZoom() {
+  const open = function (i) { const d = document.createElement('dialog'); d.className = 'zoom'; d.innerHTML = '<img src="' + esc(i.getAttribute('src')) + '" alt="' + esc(i.alt) + '"><button type="button" class="btn lime">Close</button>'; const shut = function () { d.close(); }; d.addEventListener('click', shut); d.addEventListener('close', function () { d.remove(); }); document.body.appendChild(d); d.showModal(); };
+  document.addEventListener('click', function (e) { const i = e.target.closest && e.target.closest('img[data-zoom]'); if (i) open(i); });
+}
+export function photo(r, cls) { return r.pic ? '<img data-zoom class="' + cls + (r.w > r.h ? ' wide' : '') + '" src="' + esc(r.pic) + '" width="' + r.w + '" height="' + r.h + '" alt="' + esc(r.card) + '">' : ''; }
 export function money(v) { return fmt.money(v); }
 export function dots(list, now, label) { return '<div class="dots" role="img" aria-label="' + esc(label) + '">' + list.map(function (x, i) { return '<i class="' + (i === now ? 'now' : x ? 'on' : '') + '"></i>'; }).join('') + '</div>'; }
 

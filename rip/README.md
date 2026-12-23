@@ -18,6 +18,8 @@ Everything in this folder is self-contained. To put it on a site, copy the folde
 - Odds: every row of the hobby column of Topps' own sheet, dated 4 Nov 2026 (https://topps.com/pages/odds). The rows are in `tools/odds/`, checked against the PDF's own text by hash. `build_box.py` stops if one changes
 - 20 packs of 12 and one auto or relic in every box: https://ripped.topps.com/2026-27-topps-flagship-basketball-which-box-is-best/
 - Inserts and foils roll pack by pack. Autos and relics: the sheet's rows add up to 1.098 a box, so every box gets one and 9.8% get a second. Rolled pack by pack, 1 box in 3 would have none
+- All 12 cards are shown: base cards first, the rarest last. Step 1, pull them up out of the pack and see only the edges (`edge()` in `boxart.js`). White is base, a color is that version, peach is any plain insert, auto or relic, thick is a relic. A few rare variations have a white edge too. Step 2, slide them off one by one. Anything 1 in 100 or rarer has a cover you slide up, so you see the bottom of the card first
+- Where we pulled that kind of card ourselves (`our` in box.json), the card is our own photo. Every other card is our drawing
 - "Luck" is your rarest card against 1,000 boxes rolled the same way. "The auto" is a New Applicants auto in any version (1 in 220 packs, even odds at 8 boxes)
 - Not in it: the extra 5-card Silver pack (its cards are in another column) and odds for one player (not published)
 - Less motion, no WebGL, or WebGL lost half way: flat drawings, same game
