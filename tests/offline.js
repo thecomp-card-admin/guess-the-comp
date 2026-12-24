@@ -102,8 +102,8 @@ function check(name, ok, detail) {
   await page.click('#again'); await page.waitForSelector('#lock'); check('another five deals a different round', (await page.evaluate(function () { return JSON.parse(localStorage.getItem('guess-the-comp:data')).data.rounds.length; })) === 2);
   const c2 = await browser.newContext(), p2 = await c2.newPage(); await p2.goto(url); await p2.waitForSelector('.what b'); check('a second device gets the same first card today', (await p2.textContent('.what b')) === first, first); await c2.close();
   await page.goto(url + '#shorts'); await page.waitForSelector('[data-new]'); await page.click('[data-new="3"]'); await page.waitForSelector('[data-film]');
-  const nm3 = await page.$$eval('[data-r] .r span', function (l) { return l.map(function (x) { return x.firstChild.textContent; }); });
-  await page.click('[data-swap="0"]'); await page.waitForSelector('[data-c]'); await page.click('[data-c]'); const nm4 = await page.$$eval('[data-r] .r span', function (l) { return l.map(function (x) { return x.firstChild.textContent; }); });
+  const nm3 = await page.$$eval('[data-r] .r span', function (l) { return l.map(function (x) { return x.firstChild.textContent; }).filter(function (t) { return !/^Over 30 days old/.test(t); }); });
+  await page.click('[data-swap="0"]'); await page.waitForSelector('[data-c]'); await page.click('[data-c]'); const nm4 = await page.$$eval('[data-r] .r span', function (l) { return l.map(function (x) { return x.firstChild.textContent; }).filter(function (t) { return !/^Over 30 days old/.test(t); }); });
   check('Short: three cards, swap changes one', nm3.length === 3 && nm4[0] !== nm3[0] && nm4[1] === nm3[1]);
   const dl = page.waitForEvent('download'); await page.click('[data-json]'); const ex = JSON.parse(fs.readFileSync(await (await dl).path(), 'utf8'));
   check('Short: script data has price, date, count, source', ex.v === 1 && ex.rounds[0].on_screen_ok && ex.rounds[0].cards.every(function (c) { return /^\$\d/.test(c.price) && c.comp.asof && c.comp.n && c.comp.source; }));

@@ -20,8 +20,8 @@ def split(n):   # (kind, set name, version)
         for v, t in VER:
             if n.endswith(' ' + v) and n[:-len(v) - 1] in S: return kind, S[n[:-len(v) - 1]], t
     raise SystemExit('no name for ' + n)
-E4 = next(e for e in json.load(open(R / 'data/episodes.json', encoding='utf-8'))['episodes'] if e['ep'] == 4); got = {r['id']: r for r in E4['rounds']}
-OURS = {'FRANCHISE FABRICS': '4-allen-graves-rc-franchise-fabrics-ff-ag', 'NEW APPLICANTS AUTOGRAPHS': '4-aj-dybantsa-rc-new-applicants-auto-naa-ad', 'LEVITATION ROOKIE': '4-aday-mara-rc-levitation-sp-lv-17', 'GENERATION NOW': '4-mikel-brown-jr-rc-generation-now-gn-6', 'NO LIMIT': '4-aj-dybantsa-rc-no-limit-nl-1', 'ROOKIE CODE': '4-cameron-boozer-rc-rookie-code-rc-3', 'POSTER FACTORY': '4-ja-morant-poster-factory-pf-9', 'STARS OF NBA': '4-kawhi-leonard-stars-of-the-nba-snba-13'}
+E4 = next(e for e in json.load(open(R / 'data/episodes.json', encoding='utf-8'))['episodes'] if e['ep'] == 4); got = {r['id']: r for r in json.load(open(R / 'data/daily.json', encoding='utf-8'))['cards'] + E4['rounds']}
+OURS = {'BASE VICTORY': '4-aj-dybantsa-rc-256-victory', 'FRANCHISE FABRICS': '4-allen-graves-rc-franchise-fabrics-ff-ag', 'NEW APPLICANTS AUTOGRAPHS': '4-aj-dybantsa-rc-new-applicants-auto-naa-ad', 'LEVITATION ROOKIE': '4-aday-mara-rc-levitation-sp-lv-17', 'GENERATION NOW': '4-mikel-brown-jr-rc-generation-now-gn-6', 'NO LIMIT': '4-aj-dybantsa-rc-no-limit-nl-1', 'ROOKIE CODE': '4-cameron-boozer-rc-rookie-code-rc-3', 'POSTER FACTORY': '4-ja-morant-poster-factory-pf-9', 'STARS OF NBA': '4-kawhi-leonard-stars-of-the-nba-snba-13'}
 WHO = {'4-allen-graves': 'Allen Graves', '4-aj-dybantsa': 'AJ Dybantsa', '4-aday-mara': 'Aday Mara', '4-mikel-brown-jr': 'Mikel Brown Jr.', '4-cameron-boozer': 'Cameron Boozer', '4-ja-morant': 'Ja Morant', '4-kawhi-leonard': 'Kawhi Leonard'}
 out = []
 for n, o in sorted(rows, key=lambda r: (r[1], r[0])):

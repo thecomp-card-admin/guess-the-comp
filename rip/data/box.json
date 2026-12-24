@@ -1,6 +1,6 @@
 {"v":1,"kind":"rip-box","id":"2026-27-topps-flagship-basketball-hobby","product":"2026-27 Topps Flagship Basketball, hobby","paid":221.56,"packs":20,"cards":12,"odds":{"d":"2026-11-04","src":"Topps odds sheet, hobby column","page":"https://topps.com/pages/odds","rows":276},"pack":{"src":"Topps, which box is best","page":"https://ripped.topps.com/2026-27-topps-flagship-basketball-which-box-is-best/","seen":"2026-12-22"},"chase":{"n":"New Applicants auto","ids":["new-applicants-autographs","new-applicants-autographs-rainbow-foilboard","new-applicants-autographs-green-rainbow","new-applicants-autographs-gold-rainbow","new-applicants-autographs-orange-rainbow","new-applicants-autographs-black-rainbow","new-applicants-autographs-red-rainbow","new-applicants-autographs-foilfractor"]},"ours":{"ep":4,"cards":9,"worth":190.74,"d0":"2026-11-23","d1":"2026-12-22"},"rows":[
 {"id":"1981-82-topps-basketball","n":"1981-82 insert","o":5,"k":"insert"},
-{"id":"base-victory","n":"Base card, Victory","o":9,"k":"foil","v":"Victory"},
+{"id":"base-victory","n":"Base card, Victory","o":9,"k":"foil","v":"Victory","our":{"who":"AJ Dybantsa","pic":"cards/4-aj-dybantsa-rc-256-victory.webp","w":600,"h":840,"p":9.45,"n":28,"d":"2026-12-22"}},
 {"id":"base-rainbow-foilboard","n":"Base card, Rainbow Foil","o":10,"k":"foil","v":"Rainbow Foil"},
 {"id":"drivers","n":"Drivers","o":14,"k":"insert"},
 {"id":"no-limit","n":"No Limit","o":14,"k":"insert","our":{"who":"AJ Dybantsa","pic":"cards/4-aj-dybantsa-rc-no-limit-nl-1.webp","w":600,"h":840,"p":2.61,"n":169,"d":"2026-11-23"}},

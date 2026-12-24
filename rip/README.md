@@ -24,6 +24,7 @@ Everything in this folder is self-contained. To put it on a site, copy the folde
 - Not in it: the extra 5-card Silver pack (its cards are in another column) and odds for one player (not published)
 - Less motion, no WebGL, or WebGL lost half way: flat drawings, same game
 - Never show a total for the player's cards. We have dated prices for single cards only
+- `tools/renamed.json`: cards that had the wrong name when a box score was made. Their old price is taken out of the newest total
 - Another box: add its rows to `tools/odds/`, then make `build_box.py` take a box name. Run it after `build_data.py`
 
 ## Rules that keep it honest

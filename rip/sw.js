@@ -1,6 +1,6 @@
 // Rip Along service worker. Bump VERSION on every deploy. Only ever deletes its own old caches (other apps share this address).
 // The page and data: network first, saved copy when offline. Card photos and the font: saved copy first.
-const VERSION = 'rip-along-v0.3.0', PICS = 'rip-along-pics';
+const VERSION = 'rip-along-v0.3.1', PICS = 'rip-along-pics';
 const ASSETS = [
   './', './theme.css', './manifest.webmanifest',
   './app/ui.js', './app/parts.js', './app/rules.js', './app/player.js', './app/boxui.js', './app/box.js', './app/boxart.js', './app/stage.js',

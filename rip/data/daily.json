@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "rip-daily",
- "gen": "2026-12-22",
+ "gen": "2026-12-24",
  "start": "2026-12-22",
  "cards": [
   {
@@ -59,6 +59,20 @@
    "h": 840,
    "tier": 0,
    "since": "2026-12-22"
+  },
+  {
+   "id": "4-aj-dybantsa-rc-256-victory",
+   "card": "AJ Dybantsa RC #256 Victory",
+   "product": "2026-27 Topps Flagship Basketball",
+   "p": 9.45,
+   "n": 28,
+   "d": "2026-12-22",
+   "src": "eBay sold, 30-day median",
+   "pic": "cards/4-aj-dybantsa-rc-256-victory.webp",
+   "w": 600,
+   "h": 840,
+   "tier": 0,
+   "since": "2026-12-25"
   },
   {
    "id": "6-shohei-ohtani-new-classics-nc-6-insert",

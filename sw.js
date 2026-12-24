@@ -1,7 +1,7 @@
 // Guess the Comp service worker. Bump VERSION on every deploy so phones pick up changes.
 // Navigations: network first, cache fallback (fresh when online, works offline).
 // Other GET requests (same origin): cache first, refreshed in the background.
-const VERSION = 'guess-the-comp-v0.3.2';
+const VERSION = 'guess-the-comp-v0.3.3';
 // Card pictures keep their own cache, so a new version never downloads the whole deck again.
 const PICS = 'guess-the-comp-pics';
 const ASSETS = [

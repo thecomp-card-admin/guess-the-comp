@@ -15,6 +15,9 @@ def day(d, f): return datetime.date.fromisoformat(d).strftime(f)
 def price(c): return dict(p=c['median'], n=c['n'], d=c['asof'], src=c['source'])
 def pic(i): return dict(pic='cards/' + pathlib.Path(pics[i]['file']).name, w=pics[i]['w'], h=pics[i]['h']) if i in pics else {}
 hold = {h['id'] for h in json.load(open(R / 'tools/hold.json'))}   # wrong name or price: out until it is looked up again
+# Cards whose name was wrong when the box score was made: take the wrong card's price out of the newest total, put the right one in.
+fixes = json.load(open(R / 'tools/renamed.json'))
+def newest(c): k = c.get('raw2'); return k['median'] if k and k['asof'] > c['asof'] else c['median']
 eps, why = [], []
 for ep, e in sorted(pub.items(), key=lambda x: -int(x[0])):
     f = R / f'tools/stops/ep-{ep}.json'; rounds = []
@@ -34,7 +37,7 @@ for ep, e in sorted(pub.items(), key=lambda x: -int(x[0])):
     b = boxes[ep]; assert abs(b['paid'] - e['paid']) < .01 and abs(b['worth'] - e['worth']) < .01, 'site and box score disagree on ep ' + ep
     x = dict(ep=int(ep), yt=e['yt'], title=e['title'], product=e['product'], date=e['date'], len=e['len'], paid=b['paid'], worth=b['worth'], rounds=rounds); nw = b.get('at_newest_prices')
     if e.get('told'): x['told'] = True   # the title already says how the box did, so the page does not ask
-    if nw: x['now'] = dict(worth=nw['worth'], d=max(c['asof'] for c in nw['cards']))
+    if nw: x['now'] = dict(worth=round(nw['worth'] + sum((newest(C[f['now']]) if f['now'] else 0) - f['at'] for f in fixes if f['ep'] == ep and f['was'] not in C), 2), d=max(c['asof'] for c in nw['cards']))
     eps.append(x)
 # Daily five. `tier` and `since` are set once, when a card joins, so adding a card or a new price never changes a past day.
 old = {c['id']: c for c in (json.load(open(R / 'data/daily.json'))['cards'] if (R / 'data/daily.json').exists() else [])}
