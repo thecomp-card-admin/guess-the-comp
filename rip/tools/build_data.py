@@ -1,7 +1,8 @@
 """Rip Along: data/episodes.json and data/daily.json from the comps feed, the box score and the stop times.
   python3 tools/build_data.py <card-feed.json> <box-score.json>
 Public episodes only (tools/public.json, copied from the site's own video list). This repo is public.
-Left out, never guessed: a card with no date, fewer than 2 sales, or whose dated price is more than 2% off the price printed in the video.
+Left out, never guessed: a card with no date, fewer than 2 sales, or whose dated price is more than 2% off the price printed in the video
+(unless its stop says "ask": "fixed": then the page says what the video said and asks for the right price).
 An episode needs 3 cards to be in the game."""
 import datetime, json, pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parent.parent; TODAY = datetime.date.today().isoformat()
@@ -25,12 +26,13 @@ for ep, e in sorted(pub.items(), key=lambda x: -int(x[0])):
         c = C.get(r['id'])
         if r['id'] in hold: why.append((ep, r['id'], 'on hold, see tools/hold.json')); continue
         if not ok(c, 2): why.append((ep, r['id'], 'no dated price with 2 sales')); continue
-        if abs(r['shown'] - c['median']) / c['median'] > .02: why.append((ep, r['id'], 'video says %.2f' % r['shown'])); continue
+        if r.get('ask') != 'fixed' and abs(r['shown'] - c['median']) / c['median'] > .02: why.append((ep, r['id'], 'video says %.2f' % r['shown'])); continue
         x = dict(id=r['id'], card=re.sub(r' \(\d+\/\d+\)', '', c['card']), stop=r['stop'], at=r['at'], **price(c), **pic(r['id'])); k = c.get('raw2')
         if ok(k, 2) and k['asof'] > c['asof'] and abs(k['median'] - c['median']) >= .01: x['now'] = dict(p=k['median'], n=k['n'], d=k['asof'])
         if r.get('ask') == 'now':   # the cover image gives the aired price away: ask for the newest one
             assert 'now' in x, 'no newer price for ' + r['id']
             x.update(ask='The video says %s in %s. What was it by %s?' % ('${:,.2f}'.format(c['median']), day(c['asof'], '%b'), day(k['asof'], '%b %-d')), p=k['median'], n=k['n'], d=k['asof']); del x['now']
+        if r.get('ask') == 'fixed': x['ask'] = 'The video says %s. What is it really worth?' % '${:,.2f}'.format(r['shown'])   # the video priced it under the wrong name
         rounds.append(x)
     rounds.sort(key=lambda r: r['stop'])
     if len(rounds) < 3: why.append((ep, 'episode', '%d cards' % len(rounds))); continue

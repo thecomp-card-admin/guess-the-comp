@@ -21,7 +21,7 @@ const contrast = eval('(' + /function contrast\(\) \{[\s\S]*?\n\}/.exec(fs.readF
   await p.evaluate(() => __yt.me.playVideo()); await p.waitForFunction(() => /You passed/.test(document.getElementById('panel').innerText), null, { timeout: 6000 }); check('pressing play on YouTube always works and counts as a pass', true);
   await p.evaluate(() => __yt.me.seekTo(60)); await p.waitForTimeout(700); check('dragging past prices passes them', await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('rip-along:data')).data.eps[4].got).filter(x => x.pass).length) === 4);
   await p.click('nav a[href="#daily"]'); await p.waitForTimeout(150); check('leaving the page stops the video', await p.evaluate(() => __yt.dead === true));
-  await p.click('nav a[href="#rip"]'); await p.waitForTimeout(150); { const z = await p.innerText('#view'); check('the list offers to carry on', /Carry on, 4 left/.test(z), z.slice(0, 200)); } await p.context().close();
+  await p.click('nav a[href="#rip"]'); await p.waitForTimeout(150); { const z = await p.innerText('#view'); check('the list offers to carry on', /Carry on, 5 left/.test(z), z.slice(0, 200)); } await p.context().close();
 
   // 2. Every episode start to finish, fast, every card guessed: each stop is before its price.
   for (const e of E) { p = await open({}, '#rip/' + e.ep, 4, e.len); await p.evaluate(() => __yt.me.playVideo()); let k = 0, off = [];
