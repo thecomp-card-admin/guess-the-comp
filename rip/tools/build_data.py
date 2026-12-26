@@ -34,8 +34,9 @@ for ep, e in sorted(pub.items(), key=lambda x: -int(x[0])):
         rounds.append(x)
     rounds.sort(key=lambda r: r['stop'])
     if len(rounds) < 3: why.append((ep, 'episode', '%d cards' % len(rounds))); continue
-    b = boxes[ep]; assert abs(b['paid'] - e['paid']) < .01 and abs(b['worth'] - e['worth']) < .01, 'site and box score disagree on ep ' + ep
-    x = dict(ep=int(ep), yt=e['yt'], title=e['title'], product=e['product'], date=e['date'], len=e['len'], paid=b['paid'], worth=b['worth'], rounds=rounds); nw = b.get('at_newest_prices')
+    b = boxes[ep]   # public.json may round a total to whole dollars; the public figure is the one that ships
+    assert (abs(b['paid'] - e['paid']) < .01 or e['paid'] == round(b['paid'])) and abs(b['worth'] - e['worth']) < .01, 'site and box score disagree on ep ' + ep
+    x = dict(ep=int(ep), yt=e['yt'], title=e['title'], product=e['product'], date=e['date'], len=e['len'], paid=e['paid'], worth=b['worth'], rounds=rounds); nw = b.get('at_newest_prices')
     if e.get('told'): x['told'] = True   # the title already says how the box did, so the page does not ask
     if nw: x['now'] = dict(worth=round(nw['worth'] + sum((newest(C[f['now']]) if f['now'] else 0) - f['at'] for f in fixes if f['ep'] == ep and f['was'] not in C), 2), d=max(c['asof'] for c in nw['cards']))
     eps.append(x)
