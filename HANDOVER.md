@@ -22,3 +22,10 @@ v0.1.0 (12-21): first version. The look came in 0.2.0.
 - `sw.js`: an update deletes only this app's own old copy, a new version stores fresh files, and a server error is never saved over a good page. Before, a new version could store files up to 10 minutes old, and an error page could be saved.
 - `tests/sw-cache.js` checks all three on every `npm test`. It fails on the old `sw.js`.
 - Reviewed by ChatGPT and Gemini from a written description, not from the code. Not checked on a real iPhone or the Echo.
+
+## 30 Dec 2026: Comp Kit 1.0 core (v0.4.0)
+- New `kit/merge.js`, `store.js`, `sync.js`, `account.js`, `account-ui.js`, `backup.js`, `pwa.js`. Only something you delete is ever deleted in the account. Two tabs, Reset, an old backup, full storage or a damaged copy no longer can. What changed and why: comp-kit HANDOVER.md, v1.0.
+- Saved data moved to `guess-the-comp:v2` by itself on first open. `guess-the-comp:data` stays as a copy for older versions.
+- A failed save shows a red "NOT SAVED" bar, and the "filed" or "saved" message says so too.
+- Undo: branch `backup/before-sync-core`.
+- Rip Along (`rip/`, v0.4.0) has its own copy of merge, store and pwa. The copy on the public site is separate and is still 0.3.3.

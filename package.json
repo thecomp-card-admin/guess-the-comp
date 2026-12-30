@@ -1,7 +1,7 @@
 {
   "name": "guess-the-comp",
   "private": true,
-  "version": "0.3.4",
+  "version": "0.4.0",
   "scripts": {
     "test": "node tests/unit.mjs && node tests/offline.js && node tests/look.js && node tests/sw-cache.js",
     "test:sync": "node tests/sync.js",

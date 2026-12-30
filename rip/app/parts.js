@@ -1,6 +1,7 @@
 // Shared pieces: the TV, the slider, the reveal, the card photo.
 import { clamp, off, stepAt, toPrice, toSlide } from './rules.js';
 import { fmt } from '../kit/fmt.js';
+import { saveProblem } from '../kit/merge.js';
 export function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 const FACE = {
   wait: '<path d="M15.5 19.5V26.5M24.5 19.5V26.5" stroke-width="4"/>',
@@ -38,5 +39,5 @@ export function revealHTML(r, x, mood) {
 }
 export function listHTML(rounds, got) { return '<div class="list">' + rounds.map(function (r) { const x = got[r.id]; return '<div class="li">' + (r.pic ? photo(r, 'thumb') : '<i class="thumb none"></i>') + '<span>' + esc(r.card) + '<small>' + (!x ? 'Not played' : (x.p ? money(x.p) : money(r.p)) + (x.pass ? ', you passed' : ', you said ' + money(x.g))) + '</small></span><b>' + (x && !x.pass ? x.s : '\u2013') + '</b></div>'; }).join('') + '</div>'; }
 export function share(text, say) { const go = location.hostname === 'thecomptv.com' ? text + '\n' + location.origin + location.pathname : text; if (navigator.share) navigator.share({ text: go }).catch(function () {}); else navigator.clipboard.writeText(go).then(function () { say('Copied. Paste it anywhere.'); }).catch(function () { say(go); }); }
-export function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3000); }
+export function toast(t) { t = saveProblem(1500) || t; const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3000); }
 export const FOOT = '<footer class="foot">Prices are dated eBay sold prices, not a value guide. Not affiliated with eBay, Topps, Panini, YouTube or any league.</footer>';

@@ -7,7 +7,7 @@ import { SUPABASE } from './config.js';
 import { ROUND, card, deal, done, score, seedOf, total, validComp } from './app/game.js';
 import { readFeed, readPics } from './app/feed.js';
 
-export const APP_VER = '0.3.0';
+export const APP_VER = '0.4.0';
 export function defaults() { return { set: {}, feed: { gen: '' }, rounds: [], comps: [] }; }
 export const store = createStore({ app: 'guess-the-comp', schema: 1, defaults: defaults(), migrate: {}, demoSeedUrl: new URL('./demo/seed.json', import.meta.url).href });
 export function toRecords(d) {

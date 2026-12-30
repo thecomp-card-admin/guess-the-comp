@@ -6,7 +6,7 @@ Everything in this folder is self-contained. To put it on a site, copy the folde
 - `app/rules.js` score, slider, daily five (pure) · `app/player.js` YouTube's player · `app/ui.js` the pages · `app/parts.js` shared pieces
 - `data/episodes.json`, `data/daily.json`: made by `tools/build_data.py`, never typed by hand
 - Rip a box: `app/box.js` the odds (pure), `app/boxui.js` the page, `app/boxart.js` our drawings, `app/stage.js` the 3D pack and card (plain WebGL, no library), `data/box.json` made by `tools/build_box.py`
-- Nothing is sent anywhere. Guesses live in the browser (`rip-along:data`)
+- Nothing is sent anywhere. Guesses live in the browser (`rip-along:v2`, with a readable copy in `rip-along:data` for older versions)
 
 ## Add an episode (after it is public)
 1. `python3 tools/find_stops.py <finished video> <pulls.json> <card-feed.json> <episode> stops.json` finds where each price first shows. It reads the price off the video, then follows that graphic back to its first frame. For an episode that prices every card at the end: `COMP_AT=<seconds>`
